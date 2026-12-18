@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini 草图",
+  "version": "0.2.0",
+  "description": "在 Gemini 页面上画草图，发给当前对话，再把生成的图放回画布。",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://*.googleusercontent.com/*",
+    "https://*.ggpht.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开或收起 Gemini 草图",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-sketch": {
+      "suggested_key": {
+        "default": "Alt+Shift+G",
+        "mac": "Alt+Shift+G"
+      },
+      "description": "打开或收起画板"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["src/bridge.js", "src/board.js", "src/keys.js", "src/overlay.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "gemini-sketch",
+  "version": "0.2.0",
+  "private": true,
+  "description": "在 Gemini 网页上画草图并送进当前对话的浏览器插件",
+  "scripts": {
+    "test": "node test/run-flow.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.36.0"
+  }
+}
